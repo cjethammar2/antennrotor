@@ -6,7 +6,13 @@ HOW IT FITS TOGETHER
   SPID box --USB--> connected computer (runs the program) --network--> any computer (browser)
 
 THE FIRST TIME, ON THE COMPUTER CONNECTED TO THE SPID BOX
-  1. Install Python 3 from https://www.python.org/downloads/
+  1. Install Python 3. The computer must be connected to the internet.
+     - Go to https://www.python.org/downloads/ and click "Download Python
+       install manager". Open the file and click Install.
+     - Click Start, type cmd and press Enter. In the window that opens, type py
+       and press Enter. This downloads Python itself and can take a few minutes.
+       If it asks questions, just press Enter.
+     - When the window shows >>> Python is ready. Close the window.
   2. Put this whole folder on the computer, for example in Documents.
   3. Connect the SPID box's USB socket to the computer. Don't use the 9-pin
      socket, it is for SPID's own mouse.
@@ -67,7 +73,13 @@ SÅ HÄNGER DET IHOP
   SPID-lådan --USB--> ansluten dator (kör programmet) --nätverk--> valfri dator (webbläsare)
 
 FÖRSTA GÅNGEN, PÅ DATORN SOM ÄR ANSLUTEN TILL SPID-LÅDAN
-  1. Installera Python 3 från https://www.python.org/downloads/
+  1. Installera Python 3. Datorn måste vara ansluten till internet.
+     - Gå till https://www.python.org/downloads/ och klicka på "Download Python
+       install manager". Öppna filen och klicka på Installera.
+     - Klicka på Start, skriv cmd och tryck Enter. Skriv py i fönstret som
+       öppnas och tryck Enter. Då hämtas själva Python, och det kan ta några
+       minuter. Kommer det frågor på engelska, tryck bara Enter.
+     - När det står >>> i fönstret är Python klart. Stäng fönstret.
   2. Lägg hela den här mappen på datorn, till exempel i Dokument.
   3. Anslut SPID-lådans USB-kontakt till datorn. Använd inte den 9-poliga
      kontakten, den är till för SPID:s egen mus.

@@ -18,7 +18,10 @@ SPID box --USB--> connected computer (runs the program) --home network--> any co
 
 Do this on the computer that is connected to the SPID box.
 
-1. Install [Python 3](https://www.python.org/downloads/).
+1. Install Python 3, with the computer connected to the internet:
+   - Click **Download Python install manager** on [python.org/downloads](https://www.python.org/downloads/), open the file and click **Install**.
+   - Click Start, type `cmd` and press Enter. In the window that opens, type `py` and press Enter. This downloads Python itself. If it asks questions, just press Enter.
+   - When the window shows `>>>`, Python is ready. Close the window.
 2. Click **Code → Download ZIP** on this page and unzip the file, for example in Documents.
 3. Connect the SPID box by USB and set it to **Auto** with the F button.
 4. Double-click **Test connection**. Choose the SPID box's port, not the radio's. The number of degrees should match the box's display. The test turns nothing.
@@ -120,7 +123,10 @@ Styr en SPID-rotor (Rot1Prog) från webbläsaren på valfri dator i hemnätet. P
 
 Gör detta på datorn som är ansluten till SPID-lådan.
 
-1. Installera [Python 3](https://www.python.org/downloads/).
+1. Installera Python 3, med datorn ansluten till internet:
+   - Klicka på **Download Python install manager** på [python.org/downloads](https://www.python.org/downloads/), öppna filen och klicka på **Installera**.
+   - Klicka på Start, skriv `cmd` och tryck Enter. Skriv `py` i fönstret som öppnas och tryck Enter. Då hämtas själva Python. Kommer det frågor på engelska, tryck bara Enter.
+   - När det står `>>>` i fönstret är Python klart. Stäng fönstret.
 2. Klicka på **Code → Download ZIP** här på sidan och packa upp filen, till exempel i Dokument.
 3. Anslut SPID-lådan med USB och ställ den i läge **Auto** med F-knappen.
 4. Dubbelklicka på **Test connection** (testa kontakten). Välj SPID-lådans port, inte radions. Gradtalet ska vara samma som på lådans display. Testet vrider ingenting.

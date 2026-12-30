@@ -8,7 +8,8 @@ if errorlevel 1 (
   pause
   exit /b 1
 )
-py -3 -c "import serial" >nul 2>nul
+echo Checking Python. The first time, this can take a few minutes.
+py -3 -c "import sys, importlib.util as u; sys.exit(u.find_spec('serial') is None)"
 if errorlevel 1 py -3 -m pip install --user pyserial
 py -3 rotor.py --test
 pause
