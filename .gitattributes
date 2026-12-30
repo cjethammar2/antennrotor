@@ -1,0 +1,5 @@
+# Windows-filerna ska behalla sina radslut
+*.bat -text
+*.txt -text
+*.pdf binary
+*.png binary
