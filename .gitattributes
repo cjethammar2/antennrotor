@@ -1,4 +1,4 @@
-# Windows-filerna ska behalla sina radslut
+# The Windows files must keep their line endings
 *.bat -text
 *.txt -text
 *.pdf binary

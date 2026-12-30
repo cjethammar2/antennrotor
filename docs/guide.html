@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Control the antenna from the house / Styr antennen från huset</title>
+<style>
+@page{size:A4;margin:16mm 17mm 20mm;@bottom-right{font:8.5pt Calibri,Carlito,"Helvetica Neue",Arial,sans-serif;color:#66737c}@bottom-left{font:8.5pt Calibri,Carlito,"Helvetica Neue",Arial,sans-serif;color:#66737c}}
+@page en{@bottom-left{content:"Control the antenna from the house · 30 December 2026"}@bottom-right{content:"Page " counter(page)}}
+@page sv{@bottom-left{content:"Styr antennen från huset · 30 december 2026"}@bottom-right{content:"Sida " counter(page)}}
+*{box-sizing:border-box}body{margin:0;font:10.5pt/1.38 Calibri,Carlito,"Helvetica Neue",Arial,sans-serif;color:#1d2830;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+article.en{page:en}article.sv{page:sv;break-before:page}
+h1{font-size:22pt;line-height:1.1;margin:0}h2{color:#1f5f8b;font-size:15pt;margin:5mm 0 1.5mm;break-after:avoid}.new{break-before:page;margin-top:0}
+p{margin:0 0 2mm}.sub{color:#45535c;margin-bottom:3mm}.lang{color:#1f5f8b}
+ol{margin:0;padding-left:7mm}li{margin-bottom:1mm}li::marker{color:#1f5f8b;font-weight:700}
+.map{display:grid;grid-template-columns:20fr 13fr 24fr 15fr 23fr;align-items:center;margin:2mm 0 3mm;background:linear-gradient(90deg,#fdf0e4 0 62.5%,#fff 62.5% 74.5%,#e9f1f8 74.5%);padding:8mm 2mm 4mm;position:relative}
+.map b.at{position:absolute;top:1.5mm;left:2mm;color:#b0480f;font-size:9pt}.map b.at.house{left:76%;color:#1f5f8b}
+.box{border:1.3px solid #b0480f;border-radius:5px;background:#fff;text-align:center;padding:1.8mm 1mm;font-size:9.5pt}.box.h{border-color:#1f5f8b}.box small{display:block;font-size:8.5pt}
+.wire{text-align:center;font-size:8.5pt;border-bottom:1.6px solid #b0480f;transform:translateY(-50%)}.wire.h{border-color:#1f5f8b}
+figure{margin:0 auto;text-align:center;font-size:9pt;color:#45535c}figure img{width:124mm;border:1px solid #c5d0d2;display:block;margin:0 auto 1mm}
+.warn{background:#fdf0e4;padding:2.5mm 3mm;margin:2.5mm 0;break-inside:avoid}.warn b{color:#b0480f;display:block}
+table{border-collapse:collapse;width:100%}th{background:#1f5f8b;color:#fff;text-align:left}th,td{padding:1.6mm 2mm;vertical-align:middle}td{border-bottom:1px solid #c3ccd2}td:first-child{width:37%}tr{break-inside:avoid}
+</style></head><body>
+
+<article class="en">
+<h1>Control the antenna from the house</h1>
+<p class="sub">The SPID rotor in the storage room, from the web browser on the laptop. <span class="lang">Svenska: från sidan 4.</span></p>
+<p>You can turn the antenna from the house by connecting the SPID box to the storage-room computer by USB. The Antennrotor program runs there. The laptop only needs a web browser.</p>
+<div class="map"><b class="at">STORAGE ROOM</b><b class="at house">HOUSE</b>
+<div class="box"><b>SPID box</b><small>controls the rotor</small></div><div class="wire">USB cable</div><div class="box"><b>Storage-room computer</b><small>runs the program</small></div><div class="wire h">Home network</div><div class="box h"><b>Laptop</b><small>web browser</small></div></div>
+<figure><img src="page.png" alt="">This is the page. The arrow shows where the antenna points, and the dashed line where it is going.</figure>
+<h2>The RemoteRig 1258 is not used for the rotor</h2>
+<p>Both the SPID box and the 1258 have USB ports made for connecting to a computer, so they can't be connected directly to each other. The 1258 can control a rotor over RS232, but that needs the RS232 version of the SPID box.</p>
+<div class="warn"><b>Use the USB socket on the SPID box</b>The 9-pin socket is probably for SPID's own mouse. Don't connect the computer or the 1258 there.</div>
+
+<h2 class="new">Install, once, on the storage-room computer</h2>
+<ol><li>Install Python 3 from python.org/downloads.</li>
+<li>Unzip <b>Antennrotor.zip</b> in the Documents folder. You get the zip file separately.</li>
+<li>Connect the SPID box to the computer by USB. The socket looks like USB-A, which needs a cable with USB-A at both ends. Set the box to <b>Auto</b> with the F button.</li>
+<li>Double-click <b>Test connection</b>. Choose the SPID box's port, not the radio's. The number of degrees should match the box's display. The test turns nothing.</li>
+<li>Double-click <b>Start rotor</b>. If Windows asks, allow the program on private networks.</li></ol>
+<h2>The first turn</h2>
+<p>Do it in the storage room, ideally with someone who can see the antenna.</p>
+<ol><li>Check that the limits in the SPID box suit the cables in the mast.</li>
+<li>Turn 10 degrees. Does the antenna go the right way, and does it stop where it should?</li>
+<li>Turn again and press <b>STOP</b> while it moves. The antenna should stop.</li></ol>
+<div class="warn"><b>Don't run it from the house until this works</b>The program has been tested against a simulated control box, but not yet against your rotor.</div>
+<h2>Every time</h2>
+<ol><li>Start <b>Start rotor</b> on the storage-room computer and leave the window open. The computer must not go to sleep.</li>
+<li>On the laptop, open the address shown in the window, for example http://192.168.0.20:8073. Save it as a bookmark.</li>
+<li>Choose a heading on the compass, type the degrees, or work it out from a locator. Press <b>Turn</b>.</li>
+<li>Stop with <b>STOP</b> or the Esc key.</li></ol>
+
+<h2 class="new">Good to know</h2>
+<table><tr><th>Question</th><th>Answer</th></tr>
+<tr><td>What happens if contact is lost?</td><td>The rotor continues to the chosen heading and stops there.</td></tr>
+<tr><td>Why does it go the long way round?</td><td>The rotor may be past a full turn. It then turns back instead of tightening the cables more.</td></tr>
+<tr><td>Can I control it away from home?</td><td>No. Never open port 8073 to the internet in the router, because the program has no password.</td></tr>
+<tr><td>Can it control the elevation?</td><td>No, the Pro.Sis.Tel box is not included. Use it as before.</td></tr>
+<tr><td>Is there a ready-made program?</td><td>Yes, PstRotator for about 39 euros. It is installed on both computers and also has a map and satellite tracking.</td></tr></table>
+<h2>If something doesn't work</h2>
+<table><tr><th>What happens</th><th>What to do</th></tr>
+<tr><td>Can't open the COM port</td><td>Close other programs that use the rotor. Run <b>Change port</b> if the wrong port is chosen.</td></tr>
+<tr><td>The control box did not reply</td><td>Check that the box is on, that the USB cable is plugged in and that Program Simulation in the box is set to Spid.</td></tr>
+<tr><td>The heading shows but the antenna doesn't move</td><td>Set the SPID box to Auto with the F button. Check that the rotor has power.</td></tr>
+<tr><td>The page doesn't open on the laptop</td><td>Check that the program is running in the storage room and that the network is set as Private in Windows there.</td></tr>
+<tr><td>The antenna doesn't stop</td><td>Stop it at the SPID box or switch off its power.</td></tr></table>
+<h2>Still not working? Send the debug log</h2>
+<ol><li>If the page opens, click <b>Download the debug log</b> at the bottom and email the file.</li>
+<li>If the page doesn't open, email the file <b>antennrotor-log.txt</b> from the program folder on the storage-room computer.</li>
+<li>If there is no such file, send a photo of the program's window.</li></ol>
+<p style="margin-top:3mm">Just want to see how the page works? Double-click <b>Try without rotor</b>. It uses a pretend rotor.</p>
+</article>
+
+<article class="sv" lang="sv">
+<h1>Styr antennen från huset</h1>
+<p class="sub">SPID-rotorn i förrådet, från webbläsaren på den bärbara datorn. <span class="lang">English: from page 1.</span></p>
+<p>Du kan vrida antennen från huset genom att ansluta SPID-lådan till förrådsdatorn med USB. Där körs programmet Antennrotor. På den bärbara behövs bara en webbläsare. Programmet är på engelska, och här står knapparnas namn som de ser ut på skärmen.</p>
+<div class="map"><b class="at">FÖRRÅDET</b><b class="at house">HUSET</b>
+<div class="box"><b>SPID-lådan</b><small>styr rotorn</small></div><div class="wire">USB-kabel</div><div class="box"><b>Förrådsdatorn</b><small>kör programmet</small></div><div class="wire h">Hemnätet</div><div class="box h"><b>Bärbara datorn</b><small>webbläsare</small></div></div>
+<figure><img src="page.png" alt="">Så ser sidan ut. Pilen visar vart antennen pekar och den streckade linjen vart den är på väg.</figure>
+<h2>RemoteRig 1258 används inte för rotorn</h2>
+<p>Både SPID-lådan och 1258:an har USB-portar som är gjorda för att anslutas till en dator, så de kan inte kopplas direkt till varandra. 1258:an klarar rotorstyrning över RS232, men då behövs RS232-varianten av SPID-lådan.</p>
+<div class="warn"><b>Använd USB-kontakten på SPID-lådan</b>Den 9-poliga kontakten är troligen till för SPID:s egen mus. Koppla inte in datorn eller 1258:an där.</div>
+
+<h2 class="new">Installera, en gång på förrådsdatorn</h2>
+<ol><li>Installera Python 3 från python.org/downloads.</li>
+<li>Packa upp <b>Antennrotor.zip</b> i mappen Dokument. Du får zip-filen separat.</li>
+<li>Anslut SPID-lådan till datorn med USB. Uttaget ser ut att vara USB-A, och då behövs en kabel med USB-A i båda ändar. Ställ lådan i läge <b>Auto</b> med F-knappen.</li>
+<li>Dubbelklicka på <b>Test connection</b> (testa kontakten). Välj SPID-lådans port, inte radions. Gradtalet ska vara samma som på lådans display. Testet vrider ingenting.</li>
+<li>Dubbelklicka på <b>Start rotor</b> (starta rotorn). Frågar Windows, tillåt programmet på privata nätverk.</li></ol>
+<h2>Första vridningen</h2>
+<p>Gör den i förrådet, gärna med någon som ser antennen.</p>
+<ol><li>Kontrollera att gränserna i SPID-lådan passar kablarna i masten.</li>
+<li>Vrid 10 grader. Går antennen åt rätt håll, och stannar den där den ska?</li>
+<li>Vrid igen och tryck på <b>STOP</b> under tiden. Antennen ska stanna.</li></ol>
+<div class="warn"><b>Kör inte från huset förrän detta fungerar</b>Programmet är testat mot en simulerad styrlåda, men ännu inte mot din rotor.</div>
+<h2>Varje gång</h2>
+<ol><li>Starta <b>Start rotor</b> på förrådsdatorn och låt fönstret vara öppet. Datorn får inte gå i viloläge.</li>
+<li>Öppna adressen som visas i fönstret på den bärbara, till exempel http://192.168.0.20:8073. Spara den som bokmärke.</li>
+<li>Välj riktning på kompassen, skriv gradtalet eller räkna ut det från en lokator. Tryck på <b>Turn</b> (vrid).</li>
+<li>Stoppa med <b>STOP</b> eller Esc-tangenten.</li></ol>
+<p style="margin-top:2mm">På kompassen står E för öster och W för väster.</p>
+
+<h2 class="new">Bra att veta</h2>
+<table><tr><th>Fråga</th><th>Svar</th></tr>
+<tr><td>Vad händer om kontakten bryts?</td><td>Rotorn fortsätter till den valda riktningen och stannar där.</td></tr>
+<tr><td>Varför går den långa vägen?</td><td>Rotorn kan vara förbi ett helt varv. Då vrider den tillbaka i stället för att dra åt kablarna mer.</td></tr>
+<tr><td>Går det att styra utanför hemmet?</td><td>Nej. Öppna aldrig port 8073 mot internet i routern, för programmet har inget lösenord.</td></tr>
+<tr><td>Kan den styra elevationen?</td><td>Nej, Pro.Sis.Tel-lådan ingår inte. Den sköter du som förut.</td></tr>
+<tr><td>Finns det ett färdigt program?</td><td>Ja, PstRotator för cirka 39 euro. Det installeras på båda datorerna och har även karta och satellitföljning.</td></tr></table>
+<h2>Om något inte fungerar</h2>
+<table><tr><th>Det här händer</th><th>Gör så här</th></tr>
+<tr><td>Kan inte öppna COM-porten<br>(<i>Can't open COM…</i>)</td><td>Stäng andra program som använder rotorn. Kör <b>Change port</b> (byt port) om fel port är vald.</td></tr>
+<tr><td>Styrlådan svarar inte<br>(<i>The control box did not reply</i>)</td><td>Kontrollera att lådan är på, att USB-kabeln sitter i och att Program Simulation i lådan står på Spid.</td></tr>
+<tr><td>Riktningen visas men antennen rör sig inte</td><td>Ställ SPID-lådan i läge Auto med F-knappen. Kontrollera att rotorn har ström.</td></tr>
+<tr><td>Sidan öppnas inte på den bärbara</td><td>Kontrollera att programmet är igång i förrådet och att nätverket är satt som Privat i Windows där.</td></tr>
+<tr><td>Antennen stannar inte</td><td>Stoppa vid SPID-lådan eller stäng av strömmen till den.</td></tr></table>
+<h2>Fungerar det ändå inte? Skicka loggen</h2>
+<ol><li>Om sidan går att öppna: klicka på <b>Download the debug log</b> längst ner och mejla filen.</li>
+<li>Om sidan inte går att öppna: mejla filen <b>antennrotor-log.txt</b> från programmets mapp på förrådsdatorn.</li>
+<li>Om det inte finns någon sådan fil: skicka ett foto av programmets fönster.</li></ol>
+<p style="margin-top:3mm">Vill du bara prova hur sidan fungerar? Dubbelklicka på <b>Try without rotor</b> (prova utan rotor). Då används en låtsasrotor.</p>
+</article>
+</body></html>

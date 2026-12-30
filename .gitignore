@@ -1,3 +1,6 @@
 rotor.json
 __pycache__/
 *.pyc
+antennrotor-log.txt*
+simulated-spid
+.venv/

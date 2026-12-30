@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="sv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Antennrotor</title>
 <style>
 :root{--bg:#eef1f0;--panel:#fff;--ink:#17242b;--soft:#52646d;--line:#c5d0d2;--act:#0b6b57;--act-ink:#fff;--stop:#b3261e;--warn:#8a4b00;--warn-bg:#fff1dc}
@@ -23,21 +23,23 @@ button:hover:not(:disabled){border-color:var(--act)}button:disabled{opacity:.45;
 #stop{width:100%;min-height:68px;font-size:24px;background:var(--stop);border-color:var(--stop);color:#fff;margin-bottom:22px}
 .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:18px}.grid button{padding:8px 4px}
 .hint{color:var(--soft);font-size:15px;margin:-10px 0 0}
+footer{grid-column:1/-1;color:var(--soft);font-size:15px}a{color:var(--act)}
 @media(max-width:720px){main{grid-template-columns:minmax(0,1fr)}svg{max-width:440px;margin:auto}}
 </style></head><body><main>
-<header><h1>Antennrotor</h1><div id="state" role="status">Ansluter</div></header>
+<header><h1>Antennrotor</h1><div id="state" role="status">Connecting</div></header>
 <div id="note" role="alert" hidden></div>
-<svg id="dial" viewBox="-170 -170 340 340" aria-label="Kompass. Klicka för att välja riktning."></svg>
+<svg id="dial" viewBox="-170 -170 340 340" aria-label="Compass. Click to choose a heading."></svg>
 <section>
 <p id="now">–</p><p id="sub"></p>
-<button id="stop">STOPP</button>
-<label for="az">Ny riktning (grader)</label>
-<div class="row"><input id="az" type="number" min="0" max="360" step="1" inputmode="numeric"><button id="go">Vrid</button></div>
+<button id="stop">STOP</button>
+<label for="az">New heading (degrees)</label>
+<div class="row"><input id="az" type="number" min="0" max="360" step="1" inputmode="numeric"><button id="go">Turn</button></div>
 <div class="grid" id="dirs"></div>
-<label for="loc">Räkna ut riktning till lokator</label>
-<div class="row"><input id="mine" aria-label="Egen lokator" placeholder="Egen" maxlength="6"><input id="loc" placeholder="Motstation" maxlength="6"><button id="calc">Räkna ut</button></div>
-<p class="hint" id="dist">Skriv till exempel JO65 eller JO65AB.</p>
-</section></main>
+<label for="loc">Work out the heading to a locator</label>
+<div class="row"><input id="mine" aria-label="Own locator" placeholder="Own" maxlength="6"><input id="loc" placeholder="Other station" maxlength="6"><button id="calc">Work out</button></div>
+<p class="hint" id="dist">For example JO65 or JO65AB.</p>
+</section>
+<footer>Something not working? <a href="/api/log">Download the debug log</a> and send it to the person helping you.</footer></main>
 <script>
 const $=id=>document.getElementById(id),NS='http://www.w3.org/2000/svg',dial=$('dial');
 let online=false,busy=false,chosen=null,shown=null,misses=0,problem='';
@@ -45,39 +47,39 @@ function el(n,a,t,p=dial){const e=document.createElementNS(NS,n);for(const k in 
 const at=(d,r)=>[r*Math.sin(d*Math.PI/180),-r*Math.cos(d*Math.PI/180)];
 el('circle',{r:148,class:'dial'});
 for(let d=0;d<360;d+=10){const big=d%30==0,[a,b]=at(d,148),[c,e]=at(d,big?136:142);el('line',{x1:a,y1:b,x2:c,y2:e,class:'tick'+(big?' big':'')});
- if(big){const[x,y]=at(d,120),n={0:'N',90:'Ö',180:'S',270:'V'}[d];el('text',{x,y,'text-anchor':'middle','dominant-baseline':'central',class:n?'card':'deg'},n||d)}}
+ if(big){const[x,y]=at(d,120),n={0:'N',90:'E',180:'S',270:'W'}[d];el('text',{x,y,'text-anchor':'middle','dominant-baseline':'central',class:n?'card':'deg'},n||d)}}
 const aim=el('g',{id:'aim',visibility:'hidden'});el('line',{x1:0,y1:0,x2:0,y2:-134},null,aim);el('circle',{cx:0,cy:-140,r:7},null,aim);
 const needle=el('g',{id:'needle',visibility:'hidden'});el('path',{d:'M0-104 L11-78 H4 V22 H-4 V-78 H-11Z'},null,needle);el('circle',{r:9,fill:'var(--ink)'},null,needle);
 const norm=v=>((Math.round(v)%360)+360)%360;
 function pick(v){chosen=norm(v);$('az').value=chosen;draw()}
-function draw(){const v=chosen??shown?.mal;aim.setAttribute('visibility',v==null?'hidden':'visible');if(v!=null)aim.setAttribute('transform',`rotate(${v})`);$('go').disabled=!online||busy||chosen==null}
+function draw(){const v=chosen??shown?.target;aim.setAttribute('visibility',v==null?'hidden':'visible');if(v!=null)aim.setAttribute('transform',`rotate(${v})`);$('go').disabled=!online||busy||chosen==null}
 function note(t){$('note').textContent=t;$('note').hidden=!t}
-function show(s){shown=s;online=s.ansluten;const h=s.riktning;
- $('state').textContent=online?(s.ror_sig?'Vrider':'Ansluten'):'Ingen kontakt med styrlådan';$('state').className=online?'':'bad';
+function show(s){shown=s;online=s.connected;const h=s.heading;
+ $('state').textContent=online?(s.moving?'Turning':'Connected'):'No contact with the control box';$('state').className=online?'':'bad';
  $('now').textContent=h==null||!online?'–':h+'°';needle.setAttribute('visibility',h==null||!online?'hidden':'visible');if(h!=null)needle.setAttribute('transform',`rotate(${h})`);
- $('sub').textContent=!online?'':s.mal!=null?`På väg till ${s.mal}°`:s.overlapp?'I överlappet, förbi ett helt varv':'Står still';
- note(!online?s.fel:s.fast?'Rotorn rör sig inte. Kontrollera att styrlådan står i läge Auto (F-knappen) och att rotorn har ström.':problem);draw()}
+ $('sub').textContent=!online?'':s.target!=null?`On the way to ${s.target}°`:s.overlap?'In the overlap, past a full turn':'Not moving';
+ note(!online?s.error:s.stuck?'The rotor is not moving. Check that the control box is in Auto mode (the F button) and that the rotor has power.':problem);draw()}
 async function call(path,body){const r=await fetch(path,body===undefined?{signal:AbortSignal.timeout(3000)}:{method:'POST',headers:{'Content-Type':'application/json','X-Rotor':'1'},body:JSON.stringify(body),signal:AbortSignal.timeout(6000)});
- const j=await r.json();if(!r.ok)throw Object.assign(new Error(j.fel),{api:true});return j}
-async function poll(){try{const s=await call('/api/status');misses=0;show(s)}catch{if(++misses>=2){online=false;shown=null;needle.setAttribute('visibility','hidden');$('now').textContent='–';$('sub').textContent='';$('state').textContent='Ingen kontakt';$('state').className='bad';note('Ingen kontakt med förrådsdatorn. Är den på, och är programmet igång där?');draw()}}setTimeout(poll,700)}
-async function go(){if(chosen==null||!online||busy)return;busy=true;problem='';draw();try{const s=await call('/api/vrid',{riktning:chosen});chosen=null;$('az').value='';busy=false;show(s)}catch(e){problem=e.api?e.message:'Kommandot kom inte fram till förrådsdatorn.';note(problem)}busy=false;draw()}
-// STOPP är aldrig avstängd, inte ens när kontakten verkar vara borta.
-async function stop(){chosen=null;$('az').value='';problem='';$('stop').textContent='Stoppar';try{const s=await call('/api/stopp',{});show(s)}catch(e){problem=e.api?e.message:'Stoppet kom inte fram. Stoppa vid styrlådan.';note(problem)}$('stop').textContent='STOPP'}
+ const j=await r.json();if(!r.ok)throw Object.assign(new Error(j.error),{api:true});return j}
+async function poll(){try{const s=await call('/api/status');misses=0;show(s)}catch{if(++misses>=2){online=false;shown=null;needle.setAttribute('visibility','hidden');$('now').textContent='–';$('sub').textContent='';$('state').textContent='No contact';$('state').className='bad';note('No contact with the storage-room computer. Is it on, and is the program running there?');draw()}}setTimeout(poll,700)}
+async function go(){if(chosen==null||!online||busy)return;busy=true;problem='';draw();try{const s=await call('/api/turn',{heading:chosen});chosen=null;$('az').value='';busy=false;show(s)}catch(e){problem=e.api?e.message:'The command did not reach the storage-room computer.';note(problem)}busy=false;draw()}
+// STOP is never disabled, not even when contact seems to be lost.
+async function stop(){chosen=null;$('az').value='';problem='';$('stop').textContent='Stopping';try{const s=await call('/api/stop',{});show(s)}catch(e){problem=e.api?e.message:'The stop did not get through. Stop it at the control box.';note(problem)}$('stop').textContent='STOP'}
 $('stop').onclick=stop;$('go').onclick=go;
 $('az').oninput=e=>{const v=e.target.value;chosen=v!==''&&+v>=0&&+v<=360?norm(+v):null;draw()};
 $('az').onkeydown=e=>{if(e.key==='Enter')go()};
 document.addEventListener('keydown',e=>{if(e.key==='Escape')stop()});
 dial.onclick=e=>{const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(dial.getScreenCTM().inverse());if(Math.hypot(p.x,p.y)>12)pick(Math.atan2(p.x,-p.y)*180/Math.PI)};
-for(const[n,d]of[['N',0],['NÖ',45],['Ö',90],['SÖ',135],['S',180],['SV',225],['V',270],['NV',315]]){const b=document.createElement('button');b.textContent=n;b.title=d+'°';b.onclick=()=>pick(d);$('dirs').append(b)}
-for(const d of[-10,-5,5,10]){const b=document.createElement('button');b.textContent=(d>0?'+':'−')+Math.abs(d)+'°';b.onclick=()=>{const f=chosen??shown?.riktning;if(f!=null)pick(f+d)};$('dirs').append(b)}
+for(const[n,d]of[['N',0],['NE',45],['E',90],['SE',135],['S',180],['SW',225],['W',270],['NW',315]]){const b=document.createElement('button');b.textContent=n;b.title=d+'°';b.onclick=()=>pick(d);$('dirs').append(b)}
+for(const d of[-10,-5,5,10]){const b=document.createElement('button');b.textContent=(d>0?'+':'−')+Math.abs(d)+'°';b.onclick=()=>{const f=chosen??shown?.heading;if(f!=null)pick(f+d)};$('dirs').append(b)}
 function grid(s){s=s.trim().toUpperCase();if(!/^[A-R]{2}\d\d([A-X]{2})?$/.test(s))return null;const c=i=>s.charCodeAt(i)-65;
  let lon=c(0)*20-180+ +s[2]*2,lat=c(1)*10-90+ +s[3];if(s.length==6){lon+=(c(4)+.5)/12;lat+=(c(5)+.5)/24}else{lon+=1;lat+=.5}return[lat*Math.PI/180,lon*Math.PI/180]}
-function calc(){const a=grid($('mine').value),b=grid($('loc').value);if(!a||!b){$('dist').textContent='Skriv båda lokatorerna, till exempel JO65 eller JO65AB.';return}
+function calc(){const a=grid($('mine').value),b=grid($('loc').value);if(!a||!b){$('dist').textContent='Enter both locators, for example JO65 or JO65AB.';return}
  const d=b[1]-a[1],y=Math.sin(d)*Math.cos(b[0]),x=Math.cos(a[0])*Math.sin(b[0])-Math.sin(a[0])*Math.cos(b[0])*Math.cos(d);
  const km=6371*Math.acos(Math.min(1,Math.sin(a[0])*Math.sin(b[0])+Math.cos(a[0])*Math.cos(b[0])*Math.cos(d)));
- if(km<1){$('dist').textContent='Lokatorerna är samma ruta.';return}
- pick(Math.atan2(y,x)*180/Math.PI);$('dist').textContent=`${chosen}°, cirka ${Math.round(km)} km. Tryck på Vrid för att rikta antennen.`;try{localStorage.setItem('lokator',$('mine').value.toUpperCase())}catch{}}
+ if(km<1){$('dist').textContent='The locators are the same square.';return}
+ pick(Math.atan2(y,x)*180/Math.PI);$('dist').textContent=`${chosen}°, about ${Math.round(km)} km. Press Turn to point the antenna.`;try{localStorage.setItem('locator',$('mine').value.toUpperCase())}catch{}}
 $('calc').onclick=calc;$('loc').onkeydown=e=>{if(e.key==='Enter')calc()};
-let own=__LOKATOR__;try{own=localStorage.getItem('lokator')||own}catch{}$('mine').value=own;
+let own=__LOCATOR__;try{own=localStorage.getItem('locator')||own}catch{}$('mine').value=own;
 draw();poll();
 </script></body></html>

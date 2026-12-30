@@ -1,0 +1,121 @@
+﻿ANTENNROTOR
+Control the SPID rotor (Rot1Prog) from the web browser on any computer on the
+home network.                                        (Svenska: se längre ner.)
+
+HOW IT FITS TOGETHER
+  SPID box --USB--> storage-room computer (runs the program) --network--> laptop (browser)
+  The RemoteRig 1258 is not used for the rotor.
+
+THE FIRST TIME, ON THE STORAGE-ROOM COMPUTER
+  1. Install Python 3 from https://www.python.org/downloads/
+  2. Put this whole folder on the computer, for example in Documents.
+  3. Connect the SPID box's USB socket to the computer. Don't use the 9-pin
+     socket, it is for SPID's own mouse.
+  4. Set the SPID box to Auto with the F button.
+  5. Double-click "Test connection". Choose the control box's port, not the
+     radio's. The number of degrees shown should match the box's display.
+     The test turns nothing.
+  6. Double-click "Start rotor". Allow the program on PRIVATE networks if
+     Windows asks.
+
+EVERY TIME
+  1. Start "Start rotor" on the storage-room computer and leave the window open.
+  2. Open the address shown there in the browser on the laptop, for example
+     http://192.168.0.20:8073. Save it as a bookmark.
+  3. Choose a heading and press Turn. STOP or Esc stops.
+
+THE FIRST TURN
+  Stand by the box in the storage room, ideally with someone who can see the
+  antenna. Turn 10 degrees, try STOP and check that the antenna goes the right
+  way. Don't run it remotely until that works.
+
+GOOD TO KNOW
+  - The limits for how far the rotor may go are set in the SPID box. Check them
+    against how much the cables in the mast can take.
+  - The rotor may go the long way round if it is already past a full turn.
+  - If contact is lost during a turn, the rotor continues to the chosen heading
+    and stops there.
+  - The storage-room computer must not go to sleep.
+  - Only one program at a time can use the control box's port.
+  - Never open port 8073 to the internet in the router. The program has no
+    password.
+  - The elevation box (Pro.Sis.Tel) is not controlled by the program.
+
+IF SOMETHING DOESN'T WORK
+  Can't open the COM port      Another program is using it, or it is the wrong
+                               port. Run "Change port".
+  The box does not reply       Check that the box is on and that the protocol
+                               (Program Simulation) is set to Spid.
+  The heading shows but the    The box is not in Auto. Press the F button.
+  rotor doesn't move
+  The page doesn't open        Is the program running? Is the network set as
+                               Private in Windows on the storage-room computer?
+
+SEND THE DEBUG LOG
+  If the page opens: click "Download the debug log" at the bottom of the page
+  and email the file. If it doesn't: email antennrotor-log.txt from this folder.
+  If there is no such file, send a photo of the window.
+
+"Try without rotor" starts the program with a pretend rotor.
+
+
+==============================================================================
+PÅ SVENSKA
+Styr SPID-rotorn (Rot1Prog) från webbläsaren på valfri dator i hemnätet.
+Programmet är på engelska. Här står namnen som de ser ut på skärmen.
+
+SÅ HÄNGER DET IHOP
+  SPID-lådan --USB--> förrådsdatorn (kör programmet) --nätverk--> bärbara datorn (webbläsare)
+  RemoteRig 1258 används inte för rotorn.
+
+FÖRSTA GÅNGEN, PÅ FÖRRÅDSDATORN
+  1. Installera Python 3 från https://www.python.org/downloads/
+  2. Lägg hela den här mappen på datorn, till exempel i Dokument.
+  3. Anslut SPID-lådans USB-kontakt till datorn. Använd inte den 9-poliga
+     kontakten, den är till för SPID:s egen mus.
+  4. Ställ SPID-lådan i läge Auto med F-knappen.
+  5. Dubbelklicka på "Test connection" (testa kontakten). Välj styrlådans
+     port, inte radions. Den gradsiffra som visas ska vara samma som på lådans
+     display. Testet vrider ingenting.
+  6. Dubbelklicka på "Start rotor" (starta rotorn). Tillåt programmet på
+     PRIVATA nätverk om Windows frågar.
+
+VARJE GÅNG
+  1. Starta "Start rotor" på förrådsdatorn och låt fönstret vara öppet.
+  2. Öppna adressen som visas där i webbläsaren på den bärbara,
+     till exempel http://192.168.0.20:8073. Spara den som bokmärke.
+  3. Välj riktning och tryck på Turn (vrid). STOP eller Esc stoppar.
+
+FÖRSTA VRIDNINGEN
+  Stå vid lådan i förrådet, gärna med någon som ser antennen. Vrid 10 grader,
+  prova STOP och kontrollera att antennen går åt rätt håll. Kör inte på
+  distans förrän det fungerar.
+
+BRA ATT VETA
+  - Gränserna för hur långt rotorn får gå ställs in i SPID-lådan. Kontrollera
+    dem mot hur mycket kablarna i masten tål.
+  - Rotorn kan gå långa vägen runt om den redan är förbi ett helt varv.
+  - Om kontakten bryts under vridning fortsätter rotorn till vald riktning
+    och stannar där.
+  - Datorn i förrådet får inte gå i viloläge.
+  - Bara ett program i taget kan använda styrlådans port.
+  - Öppna aldrig port 8073 mot internet i routern. Programmet har inget lösenord.
+  - Elevationslådan (Pro.Sis.Tel) styrs inte av programmet.
+
+OM NÅGOT INTE FUNGERAR
+  Can't open COM...            Ett annat program använder porten, eller fel
+                               port. Kör "Change port" (byt port).
+  did not reply                Styrlådan svarar inte. Kontrollera att lådan är
+                               på och att protokollet (Program Simulation) står
+                               på Spid.
+  Riktningen visas men         Lådan står inte i Auto. Tryck på F-knappen.
+  rotorn rör sig inte
+  Sidan öppnas inte            Är programmet igång? Är nätverket satt som
+                               Privat i Windows på förrådsdatorn?
+
+SKICKA LOGGEN
+  Om sidan går att öppna: klicka på "Download the debug log" längst ner på
+  sidan och mejla filen. Om den inte gör det: mejla antennrotor-log.txt från
+  den här mappen. Finns ingen sådan fil, skicka ett foto av fönstret.
+
+"Try without rotor" (prova utan rotor) startar programmet med en låtsasrotor.
