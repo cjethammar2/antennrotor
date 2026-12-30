@@ -11,20 +11,22 @@ Control a SPID rotor (Rot1Prog) from the web browser on any computer on the home
 ## How it fits together
 
 ```
-SPID box --USB--> storage-room computer (runs the program) --home network--> laptop (web browser)
+SPID box --USB--> connected computer (runs the program) --home network--> any computer (web browser)
 ```
 
-## Install on the storage-room computer (Windows)
+## Install (Windows)
+
+Do this on the computer that is connected to the SPID box.
 
 1. Install [Python 3](https://www.python.org/downloads/).
 2. Click **Code → Download ZIP** on this page and unzip the file, for example in Documents.
 3. Connect the SPID box by USB and set it to **Auto** with the F button.
 4. Double-click **Test connection**. Choose the SPID box's port, not the radio's. The number of degrees should match the box's display. The test turns nothing.
-5. Double-click **Start rotor** and open the address it shows on the laptop.
+5. Double-click **Start rotor** and open the address it shows in the browser on any computer at home.
 
 Windows may warn about files downloaded from the internet. If so, choose **More info → Run anyway**.
 
-Full instructions are in [the guide (PDF, English and Swedish)](docs/Antennrotor%20guide.pdf) and in `READ ME.txt`.
+Full instructions are in [the guide (PDF)](docs/Antennrotor%20guide.pdf) and in `READ ME.txt`.
 
 ## If something goes wrong: the debug log
 
@@ -114,17 +116,19 @@ Styr en SPID-rotor (Rot1Prog) från webbläsaren på valfri dator i hemnätet. P
 
 > **Inte testat mot en riktig rotor än.** Programmet är bara testat mot en simulerad styrlåda. Gör de första vridningarna bredvid lådan, 10 grader åt gången.
 
-### Installera på förrådsdatorn (Windows)
+### Installera (Windows)
+
+Gör detta på datorn som är ansluten till SPID-lådan.
 
 1. Installera [Python 3](https://www.python.org/downloads/).
 2. Klicka på **Code → Download ZIP** här på sidan och packa upp filen, till exempel i Dokument.
 3. Anslut SPID-lådan med USB och ställ den i läge **Auto** med F-knappen.
 4. Dubbelklicka på **Test connection** (testa kontakten). Välj SPID-lådans port, inte radions. Gradtalet ska vara samma som på lådans display. Testet vrider ingenting.
-5. Dubbelklicka på **Start rotor** (starta rotorn) och öppna adressen som visas på den bärbara.
+5. Dubbelklicka på **Start rotor** (starta rotorn) och öppna adressen som visas i webbläsaren på valfri dator i hemnätet.
 
 Windows kan varna för filer som laddats ner från internet. Välj då **Mer information → Kör ändå**.
 
-Hela instruktionen finns på svenska i [guiden (PDF)](docs/Antennrotor%20guide.pdf) och i `READ ME.txt`.
+Hela instruktionen finns på svenska i `READ ME.txt`. [Guiden (PDF)](docs/Antennrotor%20guide.pdf) är på engelska.
 
 ### Om något inte fungerar: skicka loggen
 

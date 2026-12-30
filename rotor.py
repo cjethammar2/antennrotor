@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Antennrotor: control a SPID Rot1Prog from a web browser on the home network.
 
-Runs on the computer the control box is connected to by USB (the storage room).
+Runs on the computer the control box is connected to by USB.
 Then open the address it prints on any computer on the same network.
 
     python rotor.py                start (asks for the port the first time)
@@ -32,7 +32,7 @@ from pathlib import Path
 
 STOP, STATUS, SET = 0x0F, 0x1F, 0x2F
 FTDI = 0x0403            # the USB chip in the SPID box
-SILABS = 0x10C4          # the USB chip in the Icom radio: never choose it automatically
+SILABS = 0x10C4          # the USB chip in many radios, such as Icom: never choose it automatically
 HERE = Path(__file__).resolve().parent
 CONFIG = HERE / "rotor.json"
 LOG = HERE / "antennrotor-log.txt"
