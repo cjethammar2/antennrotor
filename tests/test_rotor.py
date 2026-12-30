@@ -6,6 +6,7 @@
 import json
 import os
 import shutil
+import socket
 import subprocess
 import sys
 import tempfile
@@ -86,6 +87,36 @@ def test_bad_requests():
         assert call(url, "/api/turn", body)[0] == 400, body
     assert call(url, "/api/turn", {"heading": 90}, {})[0] == 403
     assert box.sim.goal == 186
+
+
+def test_other_host_names_are_refused():
+    """A website can point its own name at this computer (DNS rebinding). The browser then
+    lets it read the answers and send our header, but the Host header gives it away."""
+    box = Box()
+    url = start(box, new_log())
+    evil = {"Host": "evil.example:8073", "X-Rotor": "1"}
+    assert call(url, "/api/turn", {"heading": 90}, evil)[0] == 403
+    for path in ("/", "/api/status", "/api/log"):
+        try:
+            urllib.request.urlopen(urllib.request.Request(url + path, headers=evil))
+        except urllib.error.HTTPError as e:
+            assert e.code == 403, (path, e.code)
+        else:
+            raise AssertionError(path)
+    name = socket.gethostname()
+    for host in ("192.168.0.20:8073", "localhost", "[::1]:8073", name.upper() + ":8073",
+                 name.split(".")[0] + ".local"):
+        assert call(url, "/api/stop", {}, {"Host": host, "X-Rotor": "1"})[0] == 200, host
+    assert box.sim.goal == 186
+
+
+def test_bad_content_length():
+    url = start(Box())
+    for size in ("-1", "1001", "junk"):
+        with socket.create_connection(("127.0.0.1", int(url.rsplit(":")[-1])), timeout=3) as s:
+            s.sendall(f"POST /api/turn HTTP/1.0\r\nHost: localhost\r\nX-Rotor: 1\r\n"
+                      f"Content-Length: {size}\r\n\r\n".encode())
+            assert b" 400 " in s.recv(100), size     # at once, without waiting for a body
 
 
 def test_turn():

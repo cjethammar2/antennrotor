@@ -367,18 +367,35 @@ class Rotor(threading.Thread):
                 self.wake.clear()
 
 
+def is_our_address(host):
+    """True for an IP address or this computer's own name. Any other name in the Host header
+    means that a website has pointed its name at us to get past the browser's protection."""
+    name = host.strip().lower()
+    name = name[1:].split("]")[0] if name.startswith("[") else name.rsplit(":", 1)[0]
+    try:
+        ipaddress.ip_address(name)
+        return True
+    except ValueError:
+        own = socket.gethostname().lower()
+        return name in ("localhost", own, own.split(".")[0], own.split(".")[0] + ".local")
+
+
 def make_handler(rotor, config, logfile=None):
     page = (HERE / "page.html").read_text(encoding="utf-8")
     page = page.replace("__LOCATOR__", json.dumps(config.get("locator", "")))
 
     class Handler(BaseHTTPRequestHandler):
         body = b""
+        timeout = 10                               # seconds a silent connection is kept
 
         def log_message(self, *args):
             pass
 
         def local(self):
-            """Only computers on the home network are let in."""
+            """Only computers on the home network are let in, and only by our own address."""
+            if not is_our_address(self.headers.get("Host") or ""):
+                self.reply(403, {"error": "Use the address shown in the program's window."})
+                return False
             ip = ipaddress.ip_address(self.client_address[0])
             ip = getattr(ip, "ipv4_mapped", None) or ip
             if ip.is_private or ip.is_loopback or ip.is_link_local:
@@ -424,7 +441,9 @@ def make_handler(rotor, config, logfile=None):
             if self.headers.get("X-Rotor") != "1":
                 return self.reply(403, {"error": "The request did not come from the rotor page."})
             try:
-                size = min(int(self.headers.get("Content-Length") or 0), 1000)
+                size = int(self.headers.get("Content-Length") or 0)
+                if not 0 <= size <= 1000:
+                    raise ValueError("bad length")
                 self.body = self.rfile.read(size)
                 data = json.loads(self.body or b"{}")
                 if self.path == "/api/stop":
