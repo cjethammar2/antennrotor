@@ -6,7 +6,7 @@ Control a SPID rotor (Rot1Prog) from the web browser on any computer on the home
 
 ![The page with compass, stop button and headings](docs/page.png)
 
-> **Not yet tested with a real rotor.** The program has only been tested against a simulated control box. Make the first turns next to the box, 10 degrees at a time.
+> **Tested with a real SPID rotor**, on Windows: both turning and STOP work. Still make your first turns next to the box, 10 degrees at a time.
 
 ## How it fits together
 
@@ -117,7 +117,7 @@ The PDF guide is made from `docs/guide.html`: open it in Chrome and print to PDF
 
 Styr en SPID-rotor (Rot1Prog) från webbläsaren på valfri dator i hemnätet. Programmet är på engelska. Här står knapparnas namn som de ser ut på skärmen.
 
-> **Inte testat mot en riktig rotor än.** Programmet är bara testat mot en simulerad styrlåda. Gör de första vridningarna bredvid lådan, 10 grader åt gången.
+> **Testat med en riktig SPID-rotor**, på Windows: både vridning och STOP fungerar. Gör ändå dina första vridningar bredvid lådan, 10 grader åt gången.
 
 ### Installera (Windows)
 
